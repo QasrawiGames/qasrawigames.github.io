@@ -37,4 +37,963 @@ body {
 
 header {
     position: sticky;
-    top: 0
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 16px 6%;
+    background: rgba(7,11,19,.96);
+    border-bottom: 1px solid #25446a;
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    text-decoration: none;
+    text-align: center;
+    color: white;
+    direction: ltr;
+}
+
+.logo {
+    width: 105px;
+    display: block;
+    margin: auto;
+}
+
+.brand small {
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #dbe5f5;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--light);
+}
+
+.lang {
+    background: transparent;
+    border: 1px solid #368eff;
+    color: white;
+    padding: 11px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* FOUNDER */
+
+.founder {
+    position: relative;
+    text-align: center;
+    padding: 65px 20px;
+    background: radial-gradient(
+        ellipse at center,
+        #153961,
+        #0a1425 55%,
+        #070b13 100%
+    );
+    border-bottom: 1px solid #25446a;
+    overflow: hidden;
+}
+
+.founder-logo {
+    width: 180px;
+    max-width: 60%;
+    filter: drop-shadow(0 0 20px #168cff66);
+    margin-bottom: 12px;
+}
+
+.studio-name {
+    font-size: clamp(20px,4vw,32px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    direction: ltr;
+}
+
+.founder-line {
+    width: 100px;
+    height: 2px;
+    background: var(--blue);
+    margin: 25px auto;
+    box-shadow: 0 0 15px var(--blue);
+}
+
+.founder-label {
+    color: var(--light);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.founder-name {
+    font-size: clamp(28px,5vw,58px);
+    font-weight: 900;
+    line-height: 1.5;
+    color: white;
+    text-shadow: 0 0 25px #168cff55;
+    animation: entrance 1s ease;
+}
+
+.founder-role {
+    color: #91cfff;
+    font-size: 17px;
+    margin-top: 12px;
+}
+
+.founder-caption {
+    color: #8195b2;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+/* GAME HERO */
+
+.hero {
+    min-height: 88vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 90px 8%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5,10,20,.15),
+            rgba(5,10,20,.96)
+        ),
+        url('MenuBackground.png') center/cover;
+    background-color: #111d31;
+    border-bottom: 2px solid var(--blue);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(
+        transparent, #070b13
+    );
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    animation: entrance 1s ease;
+}
+
+.eyebrow {
+    color: var(--light);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(45px,8vw,105px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -3px;
+    direction: ltr;
+    text-align: start;
+    text-shadow: 0 5px 30px #000;
+}
+
+.hero h2 {
+    font-size: clamp(25px,4vw,42px);
+    margin: 20px 0;
+    color: #dbeaff;
+}
+
+.hero p {
+    color: #bdc9da;
+    font-size: 18px;
+    line-height: 1.9;
+    max-width: 500px;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 17px 30px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+    border: 1px solid var(--blue);
+    clip-path: polygon(
+        0 0, 94% 0, 100% 22%,
+        100% 100%, 6% 100%, 0 78%
+    );
+}
+
+.primary {
+    background: linear-gradient(
+        135deg,#0860e8,#169cff
+    );
+    color: white;
+}
+
+.secondary {
+    background: rgba(0,0,0,.35);
+    color: white;
+}
+
+.btn:hover {
+    background: #65caff;
+    color: #070b13;
+    transform: translateY(-4px);
+    filter: drop-shadow(0 0 12px #168cff);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border-bottom: 1px solid #24354e;
+    background: #0c1421;
+}
+
+.feature {
+    padding: 30px 20px;
+    text-align: center;
+    border-inline-end: 1px solid #24354e;
+}
+
+.feature strong {
+    display: block;
+    font-size: 20px;
+    color: var(--light);
+    margin-bottom: 10px;
+}
+
+.feature span {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+section.content {
+    padding: 90px 7%;
+}
+
+.section-label {
+    color: var(--blue);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: clamp(28px,5vw,48px);
+    margin-bottom: 35px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.game-card {
+    position: relative;
+    min-height: 440px;
+    border: 1px solid #29476b;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            transparent 10%,
+            rgba(3,8,17,.98) 95%
+        ),
+        url('MenuBackground.png') center/cover;
+    background-color: #172337;
+    display: flex;
+    align-items: flex-end;
+    transition: .4s;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 35px #168cff20;
+}
+
+.game-info {
+    padding: 35px;
+    width: 100%;
+}
+
+.game-info h3 {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.game-info p {
+    color: #b8c5d8;
+    line-height: 1.9;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 13px;
+    background: #10365d;
+    border: 1px solid #238cff;
+    color: #91d5ff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.platform {
+    color: #c5d9f0;
+    margin-top: 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.future-card {
+    background: radial-gradient(
+        circle at top,#17355c,#0c1421 70%
+    );
+    border: 1px solid #29476b;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.future-icon {
+    font-size: 100px;
+    font-weight: bold;
+    color: #254d80;
+    margin-bottom: 25px;
+}
+
+.future-card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.future-card p {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+.news-section {
+    background: #0c1320;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.news-card {
+    padding: 35px;
+    border: 1px solid #253955;
+    background: #111b2c;
+    transition: .3s;
+}
+
+.news-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+}
+
+.news-card small {
+    color: var(--light);
+    font-weight: bold;
+}
+
+.news-card h3 {
+    font-size: 23px;
+    margin: 20px 0;
+}
+
+.news-card p {
+    color: var(--gray);
+    line-height: 1.9;
+}
+
+.about-section {
+    text-align: center;
+    background: radial-gradient(
+        circle at center,#102d50,#070b13 70%
+    );
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: auto;
+    color: #b5c5db;
+    font-size: 18px;
+    line-height: 2;
+}
+
+.about-logo {
+    font-size: clamp(65px,12vw,140px);
+    font-weight: 900;
+    font-style: italic;
+    color: var(--blue);
+    text-shadow: 0 0 45px #168cff55;
+    letter-spacing: -8px;
+    direction: ltr;
+    margin-bottom: 25px;
+}
+
+footer {
+    padding: 45px 7%;
+    border-top: 1px solid #253955;
+    background: #05080e;
+    text-align: center;
+}
+
+footer h3 {
+    color: var(--light);
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+footer p {
+    color: #8795aa;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer a {
+    color: #b5c5db;
+    text-decoration: none;
+    display: inline-block;
+    margin: 15px;
+    font-size: 13px;
+}
+
+dialog {
+    width: min(620px,90%);
+    margin: auto;
+    padding: 40px;
+    background: #101827;
+    color: white;
+    border: 1px solid var(--blue);
+}
+
+dialog::backdrop {
+    background: #000c;
+    backdrop-filter: blur(8px);
+}
+
+dialog h2 {
+    margin-bottom: 20px;
+}
+
+dialog p {
+    color: #bac8db;
+    line-height: 2;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 800px) {
+    header {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 60px 6%;
+    }
+
+    .games-grid,
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .feature {
+        border-bottom: 1px solid #24354e;
+    }
+
+    section.content {
+        padding: 60px 5%;
+    }
+
+    .future-card {
+        min-height: 260px;
+    }
+
+    .founder {
+        padding: 45px 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a class="brand" href="#home">
+
+        <svg class="logo" viewBox="0 0 320 120">
+            <defs>
+                <linearGradient id="blue">
+                    <stop offset="0%" stop-color="#72d8ff"/>
+                    <stop offset="100%" stop-color="#1255ed"/>
+                </linearGradient>
+            </defs>
+
+            <g id="wqr-symbol">
+                <path fill="url(#blue)"
+                d="M12 14 H29 L42 72 L59 34 H73 L90 72 L104 14 H122 L100 96 H82 L66 59 L49 96 H30 Z"/>
+
+                <path fill="url(#blue)" fill-rule="evenodd"
+                d="M139 14 H188 L203 29 V79 L191 91 L210 108 H186 L174 96 H139 L124 81 V29 Z M146 31 L141 36 V74 L147 79 H181 L186 73 V37 L180 31 Z"/>
+
+                <path fill="url(#blue)"
+                d="M218 14 H279 L297 31 V54 L280 69 L306 96 H282 L250 63 H268 L279 52 V39 L270 31 H236 V96 H218 Z"/>
+            </g>
+        </svg>
+
+        <small>QASRAWI GAMES</small>
+
+    </a>
+
+    <nav>
+        <a href="#home"
+        data-ar="الرئيسية"
+        data-en="HOME">الرئيسية</a>
+
+        <a href="#games"
+        data-ar="ألعابنا"
+        data-en="GAMES">ألعابنا</a>
+
+        <a href="#news"
+        data-ar="الأخبار"
+        data-en="NEWS">الأخبار</a>
+
+        <a href="#about"
+        data-ar="عن الاستوديو"
+        data-en="ABOUT">عن الاستوديو</a>
+    </nav>
+
+    <button class="lang"
+    id="language"
+    onclick="changeLanguage()">EN</button>
+
+</header>
+
+<main>
+
+<section class="founder" id="home">
+
+    <svg class="founder-logo" viewBox="0 0 320 120">
+        <use href="#wqr-symbol"></use>
+    </svg>
+
+    <div class="studio-name">
+        QASRAWI GAMES
+    </div>
+
+    <div class="founder-line"></div>
+
+    <div class="founder-label">
+        FOUNDER &amp; GAME DEVELOPER
+    </div>
+
+    <div class="founder-name"
+    data-ar="وليد سائر القصراوي"
+    data-en="Waleed Saer Al-Qasrawi">
+        وليد سائر القصراوي
+    </div>
+
+    <div class="founder-role"
+    data-ar="مؤسس ومطور قصراوي جيمز"
+    data-en="Founder and Developer of Qasrawi Games">
+        مؤسس ومطور قصراوي جيمز
+    </div>
+
+    <div class="founder-caption">
+        INDEPENDENT GAME STUDIO
+    </div>
+
+</section>
+
+<section class="hero" id="featured">
+
+    <div class="hero-content">
+
+        <div class="eyebrow"
+        data-ar="قصراوي جيمز تقدم"
+        data-en="QASRAWI GAMES PRESENTS">
+            قصراوي جيمز تقدم
+        </div>
+
+        <h1>THE LAST<br>MISSION</h1>
+
+        <h2
+        data-ar="المهمة الأخيرة"
+        data-en="THE LAST MISSION">
+            المهمة الأخيرة
+        </h2>
+
+        <p
+        data-ar="مهمات عسكرية ومواجهات خطيرة وقصة تأخذك إلى قلب المعركة. هل أنت مستعد للمهمة الأخيرة؟"
+        data-en="Military operations, dangerous encounters and a journey into the heart of battle. Are you ready for the last mission?">
+            مهمات عسكرية ومواجهات خطيرة وقصة
+            تأخذك إلى قلب المعركة.
+            هل أنت مستعد للمهمة الأخيرة؟
+        </p>
+
+        <div class="actions">
+
+            <a class="btn primary"
+            href="#games"
+            data-ar="اكتشف اللعبة"
+            data-en="EXPLORE GAME">
+                اكتشف اللعبة
+            </a>
+
+            <button class="btn secondary"
+            onclick="showTrailer()"
+            data-ar="▶ مشاهدة التريلر"
+            data-en="▶ WATCH TRAILER">
+                ▶ مشاهدة التريلر
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="features">
+
+    <div class="feature">
+        <strong>FPS</strong>
+        <span
+        data-ar="منظور الشخص الأول"
+        data-en="First Person Shooter">
+            منظور الشخص الأول
+        </span>
+    </div>
+
+    <div class="feature">
+        <strong>CAMPAIGN</strong>
+        <span
+        data-ar="طور القصة والمهام"
+        data-en="Story Campaign">
+            طور القصة والمهام
+        </span>
+    </div>
+
+    <div class="feature">
+        <strong>PC</strong>
+        <span>WINDOWS</span>
+    </div>
+
+</div>
+
+<section class="content" id="games">
+
+    <div class="section-label">WQR / GAMES</div>
+
+    <h2 class="section-title"
+    data-ar="استكشف ألعابنا"
+    data-en="EXPLORE OUR GAMES">
+        استكشف ألعابنا
+    </h2>
+
+    <div class="games-grid">
+
+        <article class="game-card">
+
+            <div class="game-info">
+
+                <span class="tag"
+                data-ar="قيد التطوير"
+                data-en="IN DEVELOPMENT">
+                    قيد التطوير
+                </span>
+
+                <h3>THE LAST MISSION</h3>
+
+                <p
+                data-ar="لعبة أكشن عسكرية تجمع بين القتال والمهمات والمواجهات ضمن تجربة قصصية."
+                data-en="A military action game combining combat, operations and encounters in a story-driven experience.">
+                    لعبة أكشن عسكرية تجمع بين القتال
+                    والمهمات والمواجهات ضمن تجربة قصصية.
+                </p>
+
+                <div class="platform">
+                    WINDOWS PC | FPS
+                </div>
+
+                <button class="btn primary"
+                style="margin-top:25px"
+                onclick="showGame()"
+                data-ar="تفاصيل اللعبة"
+                data-en="GAME DETAILS">
+                    تفاصيل اللعبة
+                </button>
+
+            </div>
+
+        </article>
+
+        <article class="future-card">
+
+            <div class="future-icon">?</div>
+
+            <h3
+            data-ar="المشاريع القادمة"
+            data-en="FUTURE PROJECTS">
+                المشاريع القادمة
+            </h3>
+
+            <p
+            data-ar="المزيد من الألعاب والتجارب في المستقبل."
+            data-en="More games and experiences in the future.">
+                المزيد من الألعاب والتجارب في المستقبل.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="content news-section" id="news">
+
+    <div class="section-label">WQR / NEWSROOM</div>
+
+    <h2 class="section-title"
+    data-ar="آخر الأخبار"
+    data-en="LATEST NEWS">
+        آخر الأخبار
+    </h2>
+
+    <div class="news-grid">
+
+        <article class="news-card">
+
+            <small>STUDIO NEWS</small>
+
+            <h3
+            data-ar="مرحباً بكم في قصراوي جيمز"
+            data-en="Welcome to Qasrawi Games">
+                مرحباً بكم في قصراوي جيمز
+            </h3>
+
+            <p
+            data-ar="الموقع الرسمي للاستوديو لمتابعة ألعابنا وأخبارنا ومشاريعنا المستقبلية."
+            data-en="The official studio website for our games, news and future projects.">
+                الموقع الرسمي للاستوديو لمتابعة ألعابنا
+                وأخبارنا ومشاريعنا المستقبلية.
+            </p>
+
+        </article>
+
+        <article class="news-card">
+
+            <small>DEVELOPMENT UPDATE</small>
+
+            <h3
+            data-ar="تطوير المهمة الأخيرة"
+            data-en="The Last Mission Development">
+                تطوير المهمة الأخيرة
+            </h3>
+
+            <p
+            data-ar="نعمل على تطوير اللعبة وتحسين تجربة اللعب والمهمات والأنظمة المختلفة."
+            data-en="We are developing the game and improving its gameplay, missions and systems.">
+                نعمل على تطوير اللعبة وتحسين تجربة اللعب
+                والمهمات والأنظمة المختلفة.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="content about-section" id="about">
+
+    <div class="about-logo">WQR</div>
+
+    <h2 class="section-title">QASRAWI GAMES</h2>
+
+    <p
+    data-ar="قصراوي جيمز استوديو مستقل لتطوير ألعاب الفيديو من الأردن. نسعى إلى تقديم عوالم جديدة وقصص مختلفة وتجارب لعب مميزة."
+    data-en="Qasrawi Games is an independent video game studio from Jordan, creating new worlds, unique stories and engaging gaming experiences.">
+        قصراوي جيمز استوديو مستقل لتطوير ألعاب الفيديو
+        من الأردن. نسعى إلى تقديم عوالم جديدة وقصص
+        مختلفة وتجارب لعب مميزة.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+
+    <h3>WQR | QASRAWI GAMES</h3>
+
+    <a href="#home"
+    data-ar="الرئيسية"
+    data-en="Home">الرئيسية</a>
+
+    <a href="#games"
+    data-ar="الألعاب"
+    data-en="Games">الألعاب</a>
+
+    <a href="#news"
+    data-ar="الأخبار"
+    data-en="News">الأخبار</a>
+
+    <p>© 2026 QASRAWI GAMES</p>
+    <p>ALL RIGHTS RESERVED</p>
+    <p>MADE IN JORDAN</p>
+
+</footer>
+
+<dialog id="gameDialog">
+
+    <h2 id="dialogTitle"></h2>
+
+    <p id="dialogText"></p>
+
+    <button class="btn primary"
+    style="margin-top:25px"
+    onclick="document.getElementById('gameDialog').close()"
+    data-ar="إغلاق"
+    data-en="CLOSE">
+        إغلاق
+    </button>
+
+</dialog>
+
+<script>
+
+let english = false;
+
+function changeLanguage() {
+
+    english = !english;
+
+    document.documentElement.lang =
+        english ? "en" : "ar";
+
+    document.documentElement.dir =
+        english ? "ltr" : "rtl";
+
+    document.getElementById("language").textContent =
+        english ? "AR" : "EN";
+
+    document.querySelectorAll("[data-ar]")
+        .forEach(element => {
+
+            element.textContent =
+                english
+                ? element.dataset.en
+                : element.dataset.ar;
+
+        });
+}
+
+function openDialog(title, text) {
+
+    document.getElementById("dialogTitle")
+        .textContent = title;
+
+    document.getElementById("dialogText")
+        .textContent = text;
+
+    document.getElementById("gameDialog")
+        .showModal();
+}
+
+function showTrailer() {
+
+    openDialog(
+        english ? "OFFICIAL TRAILER" : "التريلر الرسمي",
+        english
+        ? "The official trailer has not been released yet."
+        : "لم يتم نشر التريلر الرسمي بعد. ترقب الإعلان القادم."
+    );
+}
+
+function showGame() {
+
+    openDialog(
+        "THE LAST MISSION",
+        english
+        ? "Platform: Windows PC. Genre: Military FPS. Status: In development. Release date: To be announced."
+        : "المنصة: ويندوز PC. النوع: أكشن عسكري من منظور الشخص الأول. الحالة: قيد التطوير. موعد الإصدار: سيعلن عنه لاحقاً."
+    );
+}
+
+</script>
+
+</body>
+</html>
